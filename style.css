@@ -29,22 +29,42 @@ body {
   line-height: 1.65;
   overflow-x: hidden;
   background-image:
-    radial-gradient(circle at 12% 10%, rgba(232, 122, 144, 0.12), transparent 36%),
-    radial-gradient(circle at 88% 18%, rgba(78, 168, 152, 0.12), transparent 38%),
-    radial-gradient(circle at 50% 85%, rgba(217, 138, 60, 0.1), transparent 42%);
+    radial-gradient(circle at 12% 10%, rgba(232, 122, 144, 0.14), transparent 36%),
+    radial-gradient(circle at 88% 18%, rgba(78, 168, 152, 0.14), transparent 38%),
+    radial-gradient(circle at 50% 85%, rgba(217, 138, 60, 0.12), transparent 42%);
 }
 
-.corner-accent {
+/* Cheerful Side & Corner Charms */
+.side-charm {
   position: fixed;
-  z-index: 25;
-  font-size: 1.5rem;
-  opacity: 0.78;
+  z-index: 22;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 20px rgba(37, 29, 24, 0.06);
+  font-size: 0.95rem;
   pointer-events: none;
   user-select: none;
 }
 
-.corner-accent.tl { top: 76px; left: 14px; }
-.corner-accent.tr { top: 76px; right: 14px; }
+.side-charm span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.s-top-left { top: 82px; left: 14px; transform: rotate(-4deg); }
+.s-top-right { top: 82px; right: 14px; transform: rotate(4deg); }
+.s-mid-left { top: 46%; left: 14px; }
+.s-mid-right { top: 48%; right: 14px; }
+.s-low-left { bottom: 18px; left: 14px; transform: rotate(-3deg); }
+.s-low-right { bottom: 18px; right: 14px; transform: rotate(3deg); }
 
 .top-bar {
   position: sticky;
@@ -125,14 +145,14 @@ body {
 }
 
 .hero-card::before {
-  content: '✿ ⛩️ ✿';
+  content: '✿ ⛩️ 🎨 ✿';
   position: absolute;
   top: 18px;
   right: 24px;
   font-size: 0.9rem;
-  letter-spacing: 0.25em;
+  letter-spacing: 0.22em;
   color: var(--accent-sakura);
-  opacity: 0.7;
+  opacity: 0.78;
 }
 
 .eyebrow {
@@ -422,6 +442,7 @@ input[type="file"] {
 .canvas-tools {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -441,16 +462,30 @@ input[type="file"] {
   color: #fff;
 }
 
+.color-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(37, 29, 24, 0.25);
+  cursor: pointer;
+}
+
+.color-dot.active {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
 input[type="color"] {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border: none;
   background: transparent;
   cursor: pointer;
 }
 
 input[type="range"] {
-  width: 72px;
+  width: 68px;
   cursor: pointer;
 }
 
@@ -528,6 +563,12 @@ input[type="range"] {
   cursor: pointer;
 }
 
+@media (max-width: 1180px) {
+  .side-charm {
+    display: none;
+  }
+}
+
 @media (max-width: 900px) {
   .commission-layout {
     grid-template-columns: 1fr;
@@ -537,8 +578,5 @@ input[type="range"] {
   }
   .hero-card {
     padding: 28px 22px;
-  }
-  .corner-accent {
-    display: none;
   }
 }
