@@ -144,7 +144,7 @@ extraCheckboxes.forEach((cb) => cb.addEventListener('change', calculateQuote));
 descInput.addEventListener('input', calculateQuote);
 calculateQuote();
 
-// White Sketch Canvas
+// White Sketch Canvas with Color Swatches
 const canvas = document.getElementById('sketch-canvas');
 const ctx = canvas.getContext('2d');
 const penBtn = document.getElementById('tool-pen');
@@ -152,6 +152,7 @@ const eraserBtn = document.getElementById('tool-eraser');
 const clearBtn = document.getElementById('tool-clear');
 const inkColorInput = document.getElementById('ink-color');
 const brushSizeInput = document.getElementById('brush-size');
+const colorDots = document.querySelectorAll('.color-dot');
 
 function resetCanvasWhite() {
   ctx.save();
@@ -165,16 +166,32 @@ resetCanvasWhite();
 let isDrawing = false;
 let toolMode = 'pen';
 
-penBtn.addEventListener('click', () => {
+function activatePenMode() {
   toolMode = 'pen';
   penBtn.classList.add('active');
   eraserBtn.classList.remove('active');
-});
+}
+
+penBtn.addEventListener('click', activatePenMode);
 
 eraserBtn.addEventListener('click', () => {
   toolMode = 'eraser';
   eraserBtn.classList.add('active');
   penBtn.classList.remove('active');
+});
+
+colorDots.forEach((dot) => {
+  dot.addEventListener('click', () => {
+    colorDots.forEach((d) => d.classList.remove('active'));
+    dot.classList.add('active');
+    inkColorInput.value = dot.dataset.ink;
+    activatePenMode();
+  });
+});
+
+inkColorInput.addEventListener('input', () => {
+  colorDots.forEach((d) => d.classList.remove('active'));
+  activatePenMode();
 });
 
 clearBtn.addEventListener('click', resetCanvasWhite);
