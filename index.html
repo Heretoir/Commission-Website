@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temple &amp; Critter — Character Commission Shrine</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Subtle Corner Temple & Critter Accents -->
+  <div class="corner-accent tl" aria-hidden="true">🏮</div>
+  <div class="corner-accent tr" aria-hidden="true">🐾</div>
+
+  <header class="top-bar">
+    <a href="#top" class="shrine-brand">
+      <span class="brand-badge">⛩️</span>
+      <div>
+        <div class="brand-name">TEMPLE &amp; CRITTER</div>
+        <div class="brand-sub">COZY CHARACTER &amp; CRITTER SHRINE</div>
+      </div>
+    </a>
+    <nav class="top-nav">
+      <a href="#gallery">Gallery</a>
+      <a href="#commission">Commission</a>
+      <a href="#sketch-pad">Sketch Pad</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero & Artist Intro -->
+    <section class="hero-band">
+      <div class="hero-card">
+        <div class="eyebrow">SOFT TEMPLE CALM × PLAYFUL CHARACTER CHARM</div>
+        <h1>Hi there! Welcome to my little critter shrine.</h1>
+        <p>
+          I’m still pretty new to taking commissions and I know I don’t have a huge amount
+          of artworks yet, but I truly love this community and drawing characters from it—whether
+          critters, OCs, mascots, or fantasy figures. If you ever need a discount or want to chat
+          about your idea first, feel free to email me anytime!
+        </p>
+        <div class="hero-cta-row">
+          <a href="#commission" class="btn-main">Build Your Commission</a>
+          <a href="#gallery" class="btn-soft">View Artworks</a>
+          <a href="mailto:heaveninherarms@envs.net" class="btn-soft">Email for Discount / Chat</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Existing Artworks Showcase -->
+    <section id="gallery" class="section-block">
+      <div class="section-head">
+        <div class="eyebrow">CURRENT ARTWORK ARCHIVE</div>
+        <h2>Little treasures from the sanctuary</h2>
+        <p>
+          A small collection of pieces I’ve made so far—more coming as the shrine grows.
+          Click any piece to view it up close, or email me anytime if you’d like a discount.
+        </p>
+      </div>
+      <div id="artwork-grid" class="artwork-grid">
+        <div class="empty-note">Scanning repository for artworks...</div>
+      </div>
+    </section>
+
+    <!-- Commission Calculator + White Sketch Canvas + File Upload + Mail -->
+    <section id="commission" class="section-block commission-section">
+      <div class="section-head">
+        <div class="eyebrow">CUSTOM COMMISSION &amp; LIVE QUOTE</div>
+        <h2>Tell me what you’re dreaming up</h2>
+        <p>
+          Mini gacha starts at <strong>$60</strong>, fullbody starts at <strong>$100</strong>,
+          tricky extras add <strong>+$5</strong> each, and the total is capped at <strong>$150</strong>.
+          Need a discount? Just email me first and we can figure something out!
+        </p>
+      </div>
+
+      <form
+        id="commission-form"
+        class="commission-layout"
+        action="https://formsubmit.co/heaveninherarms@envs.net"
+        method="POST"
+        enctype="multipart/form-data"
+      >
+        <!-- FormSubmit Config -->
+        <input type="hidden" name="_subject" value="New Commission Request (Temple & Critter)" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" id="calculated-price-field" name="Calculated Price" value="$60" />
+        <input type="hidden" id="summary-report-field" name="Commission Summary Document" value="" />
+        <input type="hidden" id="canvas-data-field" name="Sketch Canvas Data URL" value="" />
+
+        <!-- Left: Package, Tricky Extras & Notes -->
+        <div class="panel-card">
+          <div class="field-group">
+            <label class="group-title">1. Base Tier</label>
+            <div class="tier-options">
+              <label class="tier-pill active">
+                <input type="radio" name="baseTier" value="gacha" checked />
+                <span>Mini Gacha — $60</span>
+              </label>
+              <label class="tier-pill">
+                <input type="radio" name="baseTier" value="fullbody" />
+                <span>Fullbody — $100</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="group-title">2. Tricky Details (+$5 each, up to $150 max)</label>
+            <div class="extras-grid" id="extras-list">
+              <label class="extra-chip"><input type="checkbox" value="wings" /> Wings (+$5)</label>
+              <label class="extra-chip"><input type="checkbox" value="armor" /> Armor / Gear (+$5)</label>
+              <label class="extra-chip"><input type="checkbox" value="background" /> Detailed BG (+$5)</label>
+              <label class="extra-chip"><input type="checkbox" value="pattern" /> Complex Markings (+$5)</label>
+              <label class="extra-chip"><input type="checkbox" value="props" /> Extra Props (+$5)</label>
+              <label class="extra-chip"><input type="checkbox" value="shading" /> Heavy Shading (+$5)</label>
+              <label class="extra-chip"><input type="checkbox" value="character" /> Extra Character (+$5)</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="client-name" class="group-title">Your Name / Handle</label>
+            <input type="text" id="client-name" name="Client Name" placeholder="e.g. Mochi / @critterfan" required />
+          </div>
+
+          <div class="field-group">
+            <label for="client-email" class="group-title">Your Email</label>
+            <input type="email" id="client-email" name="Client Email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="field-group">
+            <label for="idea-description" class="group-title">Describe Your Character, Mood &amp; Style</label>
+            <textarea
+              id="idea-description"
+              name="Description"
+              rows="4"
+              placeholder="Describe species or character type, outfit, pose, expression, or tricky details (wings, armor, detailed background, etc.)..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="ref-files" class="group-title">Reference &amp; Style Images</label>
+            <input type="file" id="ref-files" name="Reference Images" accept="image/*" multiple />
+            <div id="ref-file-list" class="helper-text">No reference files selected yet.</div>
+          </div>
+        </div>
+
+        <!-- Right: White Sketch Canvas + Live Price Box -->
+        <div class="panel-card" id="sketch-pad">
+          <div class="quote-banner">
+            <div>
+              <div class="quote-label">ESTIMATED TOTAL (MAX $150)</div>
+              <div id="live-price" class="quote-amount">$60</div>
+            </div>
+            <div id="price-breakdown" class="quote-breakdown">Base: Mini Gacha ($60)</div>
+          </div>
+
+          <div class="canvas-toolbar">
+            <span class="group-title" style="margin:0;">White Sketch Canvas</span>
+            <div class="canvas-tools">
+              <button type="button" class="tool-btn active" id="tool-pen">Pen</button>
+              <button type="button" class="tool-btn" id="tool-eraser">Eraser</button>
+              <input type="color" id="ink-color" value="#2b2118" title="Sketch Ink Color" />
+              <input type="range" id="brush-size" min="2" max="18" value="4" title="Brush Size" />
+              <button type="button" class="tool-btn" id="tool-clear">Clear</button>
+            </div>
+          </div>
+
+          <div class="white-canvas-wrap">
+            <canvas id="sketch-canvas" width="640" height="360"></canvas>
+          </div>
+          <div class="helper-text">
+            Draw rough poses, ears, lanterns, or layout ideas. On submit, your sketch is saved as a document/image and sent to <strong>heaveninherarms@envs.net</strong>.
+          </div>
+
+          <div class="submit-row">
+            <button type="button" class="btn-soft" id="download-dossier-btn">Download Brief Document</button>
+            <button type="submit" class="btn-main">Send Commission Brief</button>
+          </div>
+
+          <div id="status-message" class="status-msg"></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightbox-close">×</button>
+    <img id="lightbox-img" src="" alt="Artwork preview" />
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
