@@ -7,9 +7,13 @@
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <!-- Subtle Corner Temple & Critter Accents -->
-  <div class="corner-accent tl" aria-hidden="true">🏮</div>
-  <div class="corner-accent tr" aria-hidden="true">🐾</div>
+  <!-- Cheerful Side & Corner Artist/Temple Accents -->
+  <div class="side-charm s-top-left" aria-hidden="true">🏮 <span>shrine</span></div>
+  <div class="side-charm s-top-right" aria-hidden="true"><span>sketch</span> 🎨</div>
+  <div class="side-charm s-mid-left" aria-hidden="true">🌸</div>
+  <div class="side-charm s-mid-right" aria-hidden="true">✨</div>
+  <div class="side-charm s-low-left" aria-hidden="true">🐾 <span>cozy</span></div>
+  <div class="side-charm s-low-right" aria-hidden="true"><span>sweet</span> 🍡</div>
 
   <header class="top-bar">
     <a href="#top" class="shrine-brand">
@@ -156,11 +160,16 @@
           </div>
 
           <div class="canvas-toolbar">
-            <span class="group-title" style="margin:0;">White Sketch Canvas</span>
+            <span class="group-title" style="margin:0;">White Sketch Canvas (Color &amp; Ink)</span>
             <div class="canvas-tools">
               <button type="button" class="tool-btn active" id="tool-pen">Pen</button>
               <button type="button" class="tool-btn" id="tool-eraser">Eraser</button>
-              <input type="color" id="ink-color" value="#2b2118" title="Sketch Ink Color" />
+              <button type="button" class="color-dot active" data-ink="#2b2118" style="background:#2b2118" title="Warm Ink"></button>
+              <button type="button" class="color-dot" data-ink="#e87a90" style="background:#e87a90" title="Sakura Pink"></button>
+              <button type="button" class="color-dot" data-ink="#4ea898" style="background:#4ea898" title="Temple Mint"></button>
+              <button type="button" class="color-dot" data-ink="#d98a3c" style="background:#d98a3c" title="Lantern Amber"></button>
+              <button type="button" class="color-dot" data-ink="#7c5dfa" style="background:#7c5dfa" title="Pastel Violet"></button>
+              <input type="color" id="ink-color" value="#2b2118" title="Custom Color" />
               <input type="range" id="brush-size" min="2" max="18" value="4" title="Brush Size" />
               <button type="button" class="tool-btn" id="tool-clear">Clear</button>
             </div>
@@ -170,7 +179,7 @@
             <canvas id="sketch-canvas" width="640" height="360"></canvas>
           </div>
           <div class="helper-text">
-            Draw rough poses, ears, lanterns, or layout ideas. On submit, your sketch is saved as a document/image and sent to <strong>heaveninherarms@envs.net</strong>.
+            Sketch in color or ink—rough poses, ears, lanterns, or color ideas. On submit, your drawing is saved and sent to <strong>heaveninherarms@envs.net</strong>.
           </div>
 
           <div class="submit-row">
