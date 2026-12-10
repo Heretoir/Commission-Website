@@ -34,7 +34,7 @@ body {
     radial-gradient(circle at 50% 85%, rgba(217, 138, 60, 0.12), transparent 42%);
 }
 
-/* Cheerful Side & Corner Charms */
+/* Top-left shrine badge only */
 .side-charm {
   position: fixed;
   z-index: 22;
@@ -59,12 +59,11 @@ body {
   color: var(--muted);
 }
 
-.s-top-left { top: 82px; left: 14px; transform: rotate(-4deg); }
-.s-top-right { top: 82px; right: 14px; transform: rotate(4deg); }
-.s-mid-left { top: 46%; left: 14px; }
-.s-mid-right { top: 48%; right: 14px; }
-.s-low-left { bottom: 18px; left: 14px; transform: rotate(-3deg); }
-.s-low-right { bottom: 18px; right: 14px; transform: rotate(3deg); }
+.s-top-left {
+  top: 82px;
+  left: 14px;
+  transform: rotate(-4deg);
+}
 
 .top-bar {
   position: sticky;
